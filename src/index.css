@@ -749,8 +749,19 @@ p {
   border-top: 1px solid var(--line);
 }
 
-.work-list strong {
+.work-list strong,
+.work-list a {
   font-weight: 600;
+  color: var(--text);
+}
+
+.work-list a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.work-list a:hover {
+  color: var(--signal);
 }
 
 .work-list span {
@@ -1403,6 +1414,50 @@ p {
   .contact-grid {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.inquiry-form {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  margin-top: var(--space-5);
+}
+
+.inquiry-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.inquiry-form input,
+.inquiry-form textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.8rem;
+}
+
+.inquiry-form textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.inquiry-form input:focus,
+.inquiry-form textarea:focus {
+  outline: 2px solid var(--signal);
+  outline-offset: 1px;
+}
+
+.inquiry-honey {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .contact-links {

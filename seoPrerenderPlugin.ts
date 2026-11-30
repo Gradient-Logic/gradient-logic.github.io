@@ -6,7 +6,9 @@ import { buildStaticShell } from "./src/seo/staticShell";
 export function seoPrerenderPlugin(): Plugin {
   return {
     name: "gradient-seo-prerender",
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
+      const pagePath = ctx.path ?? "";
+      if (pagePath !== "/index.html" && pagePath !== "index.html") return html;
       const graph = buildJsonLdGraph();
       const json = JSON.stringify(graph);
       const shell = buildStaticShell();

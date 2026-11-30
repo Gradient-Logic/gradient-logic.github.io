@@ -28,10 +28,13 @@ export function buildStaticShell(): string {
     )
     .join("");
   const previousClean = t.work.previous
-    .map(
-      (p) =>
-        `<li><strong>${esc(p.title)}</strong>: ${esc(p.desc)}</li>`
-    )
+    .map((p) => {
+      const title =
+        "href" in p && p.href
+          ? `<a href="${esc(p.href)}">${esc(p.title)}</a>`
+          : `<strong>${esc(p.title)}</strong>`;
+      return `<li>${title}: ${esc(p.desc)}</li>`;
+    })
     .join("");
 
   const features = t.storemate.features
@@ -85,7 +88,7 @@ export function buildStaticShell(): string {
     <h1>${esc(t.hero.headline)}</h1>
     <p>${esc(t.hero.sub)}</p>
     <p>
-      <a href="${esc(SITE.calendly)}">${esc(t.hero.ctaPrimary)}</a>
+      <a href="#contact">${esc(t.hero.ctaPrimary)}</a>
       <a href="#storemate">${esc(t.hero.ctaSecondary)}</a>
     </p>
     <p>${esc(t.hero.location)}</p>
@@ -143,6 +146,18 @@ export function buildStaticShell(): string {
     <h2>${esc(t.contact.title)}</h2>
     <p>${esc(t.contact.sub)}</p>
     <h3>${esc(t.contact.getInTouch)}</h3>
+    <form action="${esc(SITE.formAction)}" method="post">
+      <input type="hidden" name="_subject" value="${esc(t.contact.form.subject)}" />
+      <input type="hidden" name="_next" value="${esc(SITE.thanksUrl)}" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="source" value="homepage" />
+      <p><label>${esc(t.contact.form.name)} <input name="name" required></label></p>
+      <p><label>${esc(t.contact.form.company)} <input name="company" required></label></p>
+      <p><label>${esc(t.contact.form.email)} <input name="email" type="email" required></label></p>
+      <p><label>${esc(t.contact.form.need)} <textarea name="message" required></textarea></label></p>
+      <p><button type="submit">${esc(t.contact.form.submit)}</button></p>
+    </form>
     <ul>
       <li><a href="${esc(SITE.calendly)}">${esc(t.contact.bookCall)}</a></li>
       <li><a href="mailto:${esc(SITE.email)}">${esc(t.contact.emailUs)}: ${esc(SITE.email)}</a></li>

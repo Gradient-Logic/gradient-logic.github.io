@@ -14,5 +14,17 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: true,
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        sales: fileURLToPath(
+          new URL("./b2b-sales-assistant/index.html", import.meta.url)
+        ),
+        technical: fileURLToPath(
+          new URL("./technical-knowledge-assistant/index.html", import.meta.url)
+        ),
+        thanks: fileURLToPath(new URL("./thanks/index.html", import.meta.url)),
+      },
+    },
   },
 });

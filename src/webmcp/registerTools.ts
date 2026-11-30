@@ -37,6 +37,16 @@ function buildTools(cb: WebMCPCallbacks): ModelContextTool[] {
             bullets: s.bullets,
           })),
           bring: t.bring.items,
+          pages: [
+            {
+              title: "Wholesale sales assistant",
+              url: "https://gradient-logic.com/b2b-sales-assistant/",
+            },
+            {
+              title: "Technical knowledge assistant",
+              url: "https://gradient-logic.com/technical-knowledge-assistant/",
+            },
+          ],
         };
       },
     },
@@ -74,9 +84,10 @@ function buildTools(cb: WebMCPCallbacks): ModelContextTool[] {
       execute: async () => {
         trackTool("book_intro");
         return {
+          form: "https://gradient-logic.com/#contact",
           calendly: SITE.calendly,
           email: SITE.email,
-          hint: "Open the Calendly URL or send email to start a conversation.",
+          hint: "Use the form on the contact section. It emails Gradient Logic. Calendly is optional.",
         };
       },
     },

@@ -3,6 +3,8 @@ export type Locale = "el" | "en";
 export const SITE = {
   name: "Gradient Logic",
   email: "pavlos.polydoras@gradient-logic.com",
+  formAction: "https://formsubmit.co/daa89a3f2a88ea7105a0c96b85b21a03",
+  thanksUrl: "https://gradient-logic.com/thanks/",
   calendly: "https://calendly.com/hello-gradient-logic/30min",
   linkedin: "https://www.linkedin.com/in/pavlospolydoras/",
   github: "https://github.com/gradient-logic",
@@ -24,7 +26,7 @@ export const copy = {
       headline:
         "Σχεδιάζουμε και χτίζουμε συστήματα AI που πραγματικά φτάνουν σε παραγωγή.",
       sub: "Από στρατηγική AI σε οργανισμούς μέχρι έτοιμα προϊόντα. Από την ιδέα στο live σύστημα σε εβδομάδες, όχι σε τρίμηνα.",
-      ctaPrimary: "Κλείστε ραντεβού",
+      ctaPrimary: "Περιγράψτε το έργο",
       ctaSecondary: "Δείτε το StoreMate AI",
       location:
         "Με έδρα την Αθήνα · Οδηγούμε τον μετασχηματισμό AI σε παγκόσμια βιομηχανική εταιρεία",
@@ -110,10 +112,12 @@ export const copy = {
         {
           title: "Industrial technical knowledge assistant",
           desc: "RAG πάνω σε ιδιωτική τεχνική βιβλιοθήκη (PDF, διαγράμματα) με RBAC, παραπομπές και audit trail.",
+          href: "/technical-knowledge-assistant/",
         },
         {
           title: "B2B commerce sales assistant",
           desc: "Βοηθός πωλήσεων για χονδρική: κατανόηση SKU, διαθεσιμότητα, συστάσεις προϊόντων (ΕΛ + EN).",
+          href: "/b2b-sales-assistant/",
         },
         {
           title: "Transfer Service Copilot",
@@ -269,6 +273,14 @@ export const copy = {
         "Τεχνικό σύμβουλο που έχει παραδώσει πραγματικά συστήματα AI σε κλίμακα οργανισμού",
       ],
       start: "Ξεκινήστε συνομιλία",
+      form: {
+        name: "Όνομα",
+        company: "Εταιρεία",
+        email: "Email",
+        need: "Τι χρειάζεστε",
+        submit: "Στείλτε το σημείωμα",
+        subject: "Αίτημα έργου από το gradient-logic.com",
+      },
     },
     footer: {
       rights: "Με την επιφύλαξη παντός δικαιώματος.",
@@ -291,7 +303,7 @@ export const copy = {
       brand: "Gradient Logic",
       headline: "We design and build AI systems that actually ship.",
       sub: "From enterprise AI strategy to production-ready products. Idea to deployed AI in weeks, not quarters.",
-      ctaPrimary: "Book a call",
+      ctaPrimary: "Describe your project",
       ctaSecondary: "See StoreMate AI",
       location:
         "Based in Athens · Leading AI transformation for a global engineering enterprise",
@@ -377,10 +389,12 @@ export const copy = {
         {
           title: "Industrial technical knowledge assistant",
           desc: "RAG over a private technical library (PDFs, diagrams) with RBAC, citations and an audit trail.",
+          href: "/technical-knowledge-assistant/",
         },
         {
           title: "B2B commerce sales assistant",
           desc: "Wholesale sales assistant: SKU understanding, availability, product recommendations (GR + EN).",
+          href: "/b2b-sales-assistant/",
         },
         {
           title: "Transfer Service Copilot",
@@ -532,6 +546,14 @@ export const copy = {
         "A technical advisor who has shipped real AI systems at enterprise scale",
       ],
       start: "Start a conversation",
+      form: {
+        name: "Name",
+        company: "Company",
+        email: "Email",
+        need: "What do you need?",
+        submit: "Send the note",
+        subject: "Project inquiry from gradient-logic.com",
+      },
     },
     footer: {
       rights: "All rights reserved.",

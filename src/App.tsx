@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { ApproachPath } from "@/components/ApproachPath";
 import { Analytics } from "@/components/Analytics";
 import { HeroBackground } from "@/components/HeroBackground";
+import { InquiryForm } from "@/components/InquiryForm";
 import { MetricCountUp } from "@/components/MetricCountUp";
 import { MotionRoot } from "@/components/MotionRoot";
 import { StoreMateSequence } from "@/components/StoreMateSequence";
@@ -107,12 +108,7 @@ export default function App() {
               <h1 id="hero-headline">{t.hero.headline}</h1>
               <p>{t.hero.sub}</p>
               <div className="hero__actions" data-reveal data-reveal-delay="0.16">
-                <a
-                  className="btn btn--primary btn--lg"
-                  href={SITE.calendly}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a className="btn btn--primary btn--lg" href="#contact">
                   {t.hero.ctaPrimary} →
                 </a>
                 <a className="btn btn--ghost btn--lg" href="#storemate">
@@ -226,7 +222,11 @@ export default function App() {
                   <ul className="work-list">
                     {t.work.previous.map((item) => (
                       <li key={item.title}>
-                        <strong>{item.title}</strong>
+                        {"href" in item && item.href ? (
+                          <a href={item.href}>{item.title}</a>
+                        ) : (
+                          <strong>{item.title}</strong>
+                        )}
                         <span>
                           {item.desc.includes("60%") ||
                           item.desc.includes("18%") ||
@@ -355,6 +355,7 @@ export default function App() {
             <div className="contact-grid">
               <div className="panel panel--signal" data-reveal>
                 <h3>{t.contact.getInTouch}</h3>
+                <InquiryForm locale={locale} source="homepage" />
                 <ul className="contact-links">
                   <li>
                     <a
@@ -394,26 +395,6 @@ export default function App() {
                   </li>
                 </ul>
 
-                <div className="row" style={{ marginTop: "2rem" }}>
-                  <a
-                    className="btn btn--primary"
-                    href={SITE.calendly}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t.hero.ctaPrimary} →
-                  </a>
-                  <a
-                    className="btn btn--ghost"
-                    href={`mailto:${SITE.email}?subject=${encodeURIComponent(
-                      locale === "el"
-                        ? "Ενδιαφέρον από το website"
-                        : "Project inquiry from website"
-                    )}`}
-                  >
-                    {t.contact.start}
-                  </a>
-                </div>
               </div>
 
               <div className="panel" data-reveal data-reveal-delay="0.08">
@@ -430,12 +411,7 @@ export default function App() {
       </main>
 
       <div className="mobile-cta">
-        <a
-          className="btn btn--primary"
-          href={SITE.calendly}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a className="btn btn--primary" href="#contact">
           {t.hero.ctaPrimary}
         </a>
         <a
