@@ -779,12 +779,6 @@ p {
   padding-bottom: 0;
 }
 
-/* Greek is never shown in all caps. */
-html[lang="el"] .section--tableglot .eyebrow,
-html[lang="el"] .sm-active-step {
-  text-transform: none;
-}
-
 .tableglot-intro {
   padding-bottom: var(--space-7);
 }
@@ -1720,4 +1714,17 @@ html[lang="el"] .sm-active-step {
   .progress-rail__fill {
     transform: scaleY(1) !important;
   }
+}
+
+/* Greek is never shown in all caps. Add every new uppercase label here. */
+html[lang="el"]
+  :is(
+    .eyebrow,
+    .panel__tag,
+    .sm-active-step,
+    .blueprint__detail-label,
+    .tech-list dt,
+    .contact-links .label
+  ) {
+  text-transform: none;
 }

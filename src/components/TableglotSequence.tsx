@@ -74,7 +74,9 @@ export function TableglotSequence({ title, steps }: TableglotSequenceProps) {
         const bubbles =
           chatRef.current.querySelectorAll<HTMLElement>("[data-bubble]");
         bubbles.forEach((el, i) => {
-          const threshold = (i + 1) / (bubbles.length + 0.5);
+          // All bubbles show by the middle of the step: phones stop there, and
+          // on desktop the rest of the step is time to read them.
+          const threshold = (0.5 * (i + 1)) / (bubbles.length + 0.5);
           el.dataset.show = t >= threshold ? "1" : "0";
         });
       }

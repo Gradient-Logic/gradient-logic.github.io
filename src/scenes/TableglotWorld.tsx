@@ -9,9 +9,16 @@ type Frag = {
   scatter: THREE.Vector3;
 };
 
+const REST_POSE = { y: -0.05, scale: 1 };
+const CHAT_POSE = { y: 0.47, scale: 0.56 };
+
 /**
  * Tableglot storefront card. Progress-driven beats:
  * 0-0.25 idle/url, 0.25-0.5 scan+scatter, 0.5-0.75 KB grid, 0.75-1 chat pose.
+ *
+ * Chat pose: the shared canvas paints above the pinned section (a pinned block
+ * is position: fixed, so the overlay's z-index only counts inside it). The
+ * storefront moves up and shrinks to leave the lower half free for the chat.
  */
 export function TableglotWorld() {
   const { tableglotProgress } = useWebGL();
@@ -45,6 +52,18 @@ export function TableglotWorld() {
         -0.25 + Math.sin(p * Math.PI) * 0.08,
         4,
         delta
+      );
+
+      // Runs on time, not on scroll, so it never stops halfway over the chat.
+      const pose = p >= 0.75 ? CHAT_POSE : REST_POSE;
+      root.current.position.y = THREE.MathUtils.damp(
+        root.current.position.y,
+        pose.y,
+        9,
+        delta
+      );
+      root.current.scale.setScalar(
+        THREE.MathUtils.damp(root.current.scale.x, pose.scale, 9, delta)
       );
     }
 
@@ -100,7 +119,7 @@ export function TableglotWorld() {
   });
 
   return (
-    <group ref={root} position={[0, -0.05, 0]}>
+    <group ref={root} position={[0, REST_POSE.y, 0]}>
       {/* Storefront card */}
       <mesh position={[0, 0, 0]}>
         <boxGeometry args={[1.6, 1.15, 0.08]} />
