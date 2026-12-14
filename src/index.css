@@ -1401,7 +1401,8 @@ p {
 
 .contact-shell {
   position: relative;
-  z-index: 1;
+  /* Above the shared 3D canvas (z-index 2), so the grid stays behind the form. */
+  z-index: 3;
 }
 
 .contact-grid {
