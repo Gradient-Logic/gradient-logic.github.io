@@ -7,6 +7,15 @@ export type SmoothScrollApi = {
   scrollTo: (target: string | number, options?: { offset?: number }) => void;
 };
 
+/** The section named in the URL. Reloads are left to the browser. */
+function linkedSection(): HTMLElement | null {
+  const [nav] = performance.getEntriesByType(
+    "navigation"
+  ) as PerformanceNavigationTiming[];
+  if (nav?.type !== "navigate") return null;
+  return document.getElementById(window.location.hash.slice(1));
+}
+
 /**
  * Lenis smooth scroll synced with GSAP ScrollTrigger.
  * Libraries are dynamically imported after mount.
@@ -15,6 +24,10 @@ export function useSmoothScroll(reducedMotion: boolean): SmoothScrollApi {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    // React replaces the prerendered page on mount, which can drop the
+    // browser's own jump to a #section link.
+    linkedSection()?.scrollIntoView({ behavior: "instant" });
+
     if (reducedMotion) {
       document.documentElement.classList.add("motion-reduce");
       document.documentElement.classList.remove("motion-ready");
@@ -70,6 +83,17 @@ export function useSmoothScroll(reducedMotion: boolean): SmoothScrollApi {
         lenis.scrollTo(el as HTMLElement, { offset: -64 });
       };
       document.addEventListener("click", onClick);
+
+      // Loading ScrollTrigger cancels a native scroll that is still running
+      // (the first click on a menu link), so finish it here. The second call
+      // corrects the position if a pinned section was added above the target.
+      const target = linkedSection();
+      if (target) {
+        lenis.scrollTo(target, {
+          offset: -64,
+          onComplete: () => lenis.scrollTo(target, { offset: -64 }),
+        });
+      }
     })();
 
     return () => {

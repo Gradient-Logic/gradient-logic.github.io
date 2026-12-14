@@ -28,7 +28,8 @@ type TableglotSequenceProps = {
  */
 export function TableglotSequence({ title, steps }: TableglotSequenceProps) {
   const reduced = usePrefersReducedMotion();
-  const ctx = useWebGLOptional();
+  // Only the stable ref: rebuilding the pin on every context change moves the page.
+  const progressRef = useWebGLOptional()?.tableglotProgress;
   const sectionRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const urlRef = useRef<HTMLParagraphElement>(null);
@@ -52,8 +53,6 @@ export function TableglotSequence({ title, steps }: TableglotSequenceProps) {
 
     let cancelled = false;
     let kill: (() => void) | undefined;
-
-    const progressRef = ctx?.tableglotProgress;
 
     const applyOverlays = (p: number) => {
       const idx = Math.min(3, Math.floor(p * 4));
@@ -140,7 +139,7 @@ export function TableglotSequence({ title, steps }: TableglotSequenceProps) {
       cancelled = true;
       kill?.();
     };
-  }, [ctx, reduced, isNarrow, steps]);
+  }, [progressRef, reduced, isNarrow, steps]);
 
   return (
     <div className="sm-sequence" ref={sectionRef}>
