@@ -15,6 +15,18 @@
 
 Gradient Logic designs and builds production AI systems: strategy and architecture, agentic workflows, RAG, MCP tooling, evals and governance. Based in Athens; work is global.
 
+## Industries
+
+Gradient Logic is not tied to one industry. It starts from the business problem and uses AI where it pays off. Work so far covers:
+
+- Manufacturing and engineering (enterprise AI strategy and platforms, technical knowledge assistants)
+- Retail, showrooms and hospitality (StoreMate AI, customer and sales assistants)
+- Wholesale and B2B commerce (sales assistants, ERP-based sales and stock dashboards)
+- Travel (lead triage and trip quotes for a tourist transfer company)
+- B2B SaaS (knowledge platforms over product docs and support tickets)
+
+Gradient Logic is not a logistics or fulfilment company, and is not related to companies named "Gradient" or "Logic" in those fields.
+
 ## StoreMate AI
 
 Turnkey AI customer assistant for restaurants, cafes and retail. Paste a store website URL, crawl and extract content, build a knowledge base, deploy multilingual chat grounded on that KB.

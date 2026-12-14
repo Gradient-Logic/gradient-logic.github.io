@@ -35,6 +35,7 @@ export const copy = {
       title: "Τι φέρνουμε",
       items: [
         "Στρατηγική και αρχιτεκτονική AI για οργανισμούς που θέλουν να περάσουν από τα πιλοτικά στην παραγωγή",
+        "Χωρίς περιορισμό σε κλάδο: βιομηχανία, λιανική και showrooms, χονδρεμπόριο και B2B, τουρισμός, SaaS",
         "Agents, RAG και copilots μέχρι την παραγωγή, με αξιολογήσεις και παρακολούθηση",
         "Specs για hardware και υποδομή on-prem για τοπικά LLMs",
         "Ασφάλεια από την πρώτη μέρα: GDPR, guardrails, διακυβέρνηση και έλεγχος πρόσβασης",
@@ -120,8 +121,8 @@ export const copy = {
           href: "/b2b-sales-assistant/",
         },
         {
-          title: "Transfer Service Copilot",
-          desc: "Διαλογή leads και κατασκευή δρομολογίων. 60% ταχύτερη απόκριση, +18% conversion.",
+          title: "Travel transfer copilot",
+          desc: "Για εταιρεία τουριστικών μεταφορών: διαλογή leads και προσφορές διαδρομών. 60% ταχύτερη απόκριση, +18% conversion.",
         },
         {
           title: "B2B SaaS Knowledge RAG",
@@ -183,7 +184,7 @@ export const copy = {
           focus: [
             "Προτεραιοποίηση use cases σε παγκόσμιο βιομηχανικό οργανισμό (50+ χώρες)",
             "Τοπίο δεδομένων: ERP (CSV/API), ιδιωτικές τεχνικές βιβλιοθήκες, docs προϊόντος και ticket υποστήριξης",
-            "Σήματα γρήγορης νίκης από wholesale ops, B2B sales assist και triage σε transfer service",
+            "Σήματα γρήγορης νίκης από wholesale ops, B2B sales assist και triage σε τουριστικές μεταφορές",
             "Μετρήσιμα αποτελέσματα από την αρχή (χρόνος απόκρισης, conversion, καθυστέρηση αναζήτησης)",
           ],
         },
@@ -228,7 +229,7 @@ export const copy = {
     },
     about: {
       title: "Σχετικά",
-      p1: "Η Gradient Logic είναι boutique συμβουλευτική AI με επικεφαλής τον Pavlos Polydoras, με έδρα την Αθήνα. Συνδυάζουμε πρακτική μηχανική με στρατηγική συμβουλευτική για να παραδίδουμε συστήματα AI με πραγματική επιχειρηματική αξία, όχι απλώς εντυπωσιακά demos.",
+      p1: "Η Gradient Logic είναι boutique συμβουλευτική AI με επικεφαλής τον Pavlos Polydoras, με έδρα την Αθήνα. Συνδυάζουμε πρακτική μηχανική με στρατηγική συμβουλευτική για να παραδίδουμε συστήματα AI με πραγματική επιχειρηματική αξία, όχι απλώς εντυπωσιακά demos. Δεν περιοριζόμαστε σε έναν κλάδο: δουλεύουμε με βιομηχανία, λιανική και showrooms, χονδρεμπόριο και B2B, τουρισμό και SaaS. Ξεκινάμε από το επιχειρηματικό πρόβλημα και χρησιμοποιούμε AI μόνο όπου αποδίδει.",
       p2: "Αυτή τη στιγμή έχουμε τον ρόλο του AI Strategy Lead σε παγκόσμια βιομηχανική εταιρεία: σχεδιάζουμε και υλοποιούμε την εταιρική προσέγγιση AI σε πολλές μονάδες και γεωγραφίες, με πλατφόρμες agents, MCP servers, συστήματα γνώσης και διακυβέρνηση. Παράλληλα σχεδιάζουμε specs για on-prem υποδομή τοπικών LLMs σε οργανισμό μεγάλης κλίμακας.",
       bullets: [
         "Βαθιά εμπειρία σε RAG, agentic workflows, MCP και αξιολογήσεις LLM",
@@ -269,7 +270,7 @@ export const copy = {
         "Στρατηγική AI για τον οργανισμό σας: από πού να ξεκινήσετε και τι να χτίσετε",
         "Agents, RAG, MCP ή copilots μέχρι την παραγωγή",
         "Specs για hardware και on-prem hosting τοπικών LLMs",
-        "Βοηθό AI για το κατάστημα, το εστιατόριο ή το καφέ σας",
+        "Βοηθό AI για το κατάστημα, το showroom, το εστιατόριο ή το καφέ σας",
         "Τεχνικό σύμβουλο που έχει παραδώσει πραγματικά συστήματα AI σε κλίμακα οργανισμού",
       ],
       start: "Ξεκινήστε συνομιλία",
@@ -312,6 +313,7 @@ export const copy = {
       title: "What we bring",
       items: [
         "AI strategy & architecture for organizations scaling beyond pilots",
+        "Industry-agnostic: manufacturing and engineering, retail and showrooms, wholesale and B2B commerce, travel, SaaS",
         "Agents, RAG and copilots to production with evals and monitoring",
         "Hardware and infra specs for hosting local LLMs on-prem",
         "Security-first: GDPR, guardrails, governance and access control",
@@ -397,8 +399,8 @@ export const copy = {
           href: "/b2b-sales-assistant/",
         },
         {
-          title: "Transfer Service Copilot",
-          desc: "Lead triage & itinerary builder. 60% faster response, 18% conversion lift.",
+          title: "Travel transfer copilot",
+          desc: "For a tourist transfer company: lead triage and trip quotes. 60% faster response, 18% conversion lift.",
         },
         {
           title: "B2B SaaS Knowledge RAG",
@@ -459,7 +461,7 @@ export const copy = {
           focus: [
             "Use-case prioritization inside a global engineering enterprise (50+ countries)",
             "Data landscape: ERP feeds (CSV/API), private technical libraries, product docs + support tickets",
-            "Quick-win signals from wholesale ops, B2B sales assist and transfer-service triage",
+            "Quick-win signals from wholesale ops, B2B sales assist and travel-transfer triage",
             "Outcomes set early: response time, conversion, search latency",
           ],
         },
@@ -501,7 +503,7 @@ export const copy = {
     },
     about: {
       title: "About",
-      p1: "Gradient Logic is a boutique AI consultancy led by Pavlos Polydoras, based in Athens. We combine hands-on engineering with strategic advisory to ship AI systems that create real business value, not just impressive demos.",
+      p1: "Gradient Logic is a boutique AI consultancy led by Pavlos Polydoras, based in Athens. We combine hands-on engineering with strategic advisory to ship AI systems that create real business value, not just impressive demos. We are not tied to one industry: we work across manufacturing and engineering, retail and showrooms, wholesale and B2B commerce, travel and SaaS. We start from the business problem and use AI only where it pays off.",
       p2: "Currently serving as AI Strategy Lead for a global engineering enterprise, designing and implementing their corporate-wide AI approach across multiple business units and geographies, including agent platforms, MCP servers, knowledge systems and governance. In parallel, we are shaping hardware and infra specs for on-prem local LLM hosting at a large organization.",
       bullets: [
         "Deep experience with RAG, agentic workflows, MCP and LLM evaluations",
@@ -542,7 +544,7 @@ export const copy = {
         "AI strategy for your organization: where to start, what to build",
         "Agents, RAG, MCP, or copilots built and deployed to production",
         "Hardware specs and on-prem hosting for local LLMs",
-        "An AI customer assistant for your store, restaurant, or cafe",
+        "An AI assistant for your store, showroom, restaurant or cafe",
         "A technical advisor who has shipped real AI systems at enterprise scale",
       ],
       start: "Start a conversation",
