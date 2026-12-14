@@ -1,8 +1,7 @@
 import {
-  lazy,
-  Suspense,
   useEffect,
   useState,
+  type ComponentType,
   type ReactNode,
 } from "react";
 import { ProgressRail } from "@/components/ProgressRail";
@@ -13,8 +12,6 @@ import { whenInteractive } from "@/motion/whenInteractive";
 import { detectWebGL } from "@/webgl/detectWebGL";
 import { WebGLProvider } from "@/webgl/WebGLContext";
 
-const SharedCanvas = lazy(() => import("@/scenes/SharedCanvas"));
-
 /** Boots Lenis, reveals, progress rail and lazy shared WebGL. */
 export function MotionRoot({ children }: { children: ReactNode }) {
   const reducedMotion = usePrefersReducedMotion();
@@ -22,7 +19,7 @@ export function MotionRoot({ children }: { children: ReactNode }) {
   useSectionReveals(reducedMotion);
 
   const [webgl, setWebgl] = useState(false);
-  const [load3d, setLoad3d] = useState(false);
+  const [Canvas3d, setCanvas3d] = useState<ComponentType | null>(null);
 
   useEffect(() => {
     setWebgl(detectWebGL());
@@ -33,9 +30,16 @@ export function MotionRoot({ children }: { children: ReactNode }) {
     let cancelled = false;
 
     // Gate Three behind first interaction (same gate as GSAP) so LCP/TBT stay clean.
-    whenInteractive(12000).then(() => {
-      if (!cancelled) setLoad3d(true);
-    });
+    whenInteractive(12000)
+      .then(() => import("@/scenes/SharedCanvas"))
+      .then((scene) => {
+        if (!cancelled) setCanvas3d(() => scene.default);
+      })
+      .catch(() => {
+        // The file did not load (weak connection, or a new version went live
+        // while the page was open): show the page without 3D.
+        if (!cancelled) setWebgl(false);
+      });
 
     return () => {
       cancelled = true;
@@ -48,11 +52,7 @@ export function MotionRoot({ children }: { children: ReactNode }) {
     <WebGLProvider enabled={enabled}>
       <ProgressRail reducedMotion={reducedMotion} />
       {children}
-      {enabled && load3d ? (
-        <Suspense fallback={null}>
-          <SharedCanvas />
-        </Suspense>
-      ) : null}
+      {enabled && Canvas3d ? <Canvas3d /> : null}
     </WebGLProvider>
   );
 }
