@@ -154,6 +154,7 @@ export const copy = {
       contactCta: "Επικοινωνήστε μαζί μας",
       pricing: "Δείτε τις τιμές",
       howTitle: "Πώς λειτουργεί",
+      howHint: "Επιλέξτε ένα βήμα για να το δείτε.",
       steps: [
         {
           label: "Στέλνετε το μενού",
@@ -434,6 +435,7 @@ export const copy = {
       contactCta: "Contact us",
       pricing: "See prices",
       howTitle: "How it works",
+      howHint: "Choose a step to see it.",
       steps: [
         {
           label: "Send your menu",

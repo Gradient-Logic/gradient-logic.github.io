@@ -1,6 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { whenInteractive } from "@/motion/whenInteractive";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useWebGLOptional } from "@/webgl/WebGLContext";
 import { ViewSlot } from "@/webgl/ViewSlot";
 
@@ -15,53 +13,50 @@ const CHAT = [
   },
 ] as const;
 
+/** Time for one step of the picture. */
+const STEP_MS = 2400;
+
 type Step = { label: string; desc: string };
 
 type TableglotSequenceProps = {
   title: string;
+  hint: string;
   steps: readonly Step[];
 };
 
 /**
- * Tableglot product moment: pinned scrubbed sequence (desktop),
- * stepped fades on mobile / reduced-motion.
+ * How Tableglot works: four steps next to a picture of them.
+ *
+ * The picture plays once by itself when it is on screen, and a click on a step
+ * plays that step. Nothing depends on scrolling. Without 3D (no WebGL or
+ * reduced motion) the steps are plain text and the picture shows the chat.
  */
-export function TableglotSequence({ title, steps }: TableglotSequenceProps) {
-  const reduced = usePrefersReducedMotion();
-  // Only the stable ref: rebuilding the pin on every context change moves the page.
-  const progressRef = useWebGLOptional()?.tableglotProgress;
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
+export function TableglotSequence({ title, hint, steps }: TableglotSequenceProps) {
+  const webgl = useWebGLOptional();
+  const progressRef = webgl?.tableglotProgress;
+  const animated = webgl?.enabled ?? false;
+  const canvasReady = webgl?.ready ?? false;
+
+  const stageRef = useRef<HTMLDivElement>(null);
   const urlRef = useRef<HTMLParagraphElement>(null);
   const chatRef = useRef<HTMLDivElement>(null);
-  const activeRef = useRef<HTMLParagraphElement>(null);
-  const [mobileStep, setMobileStep] = useState(0);
-  const [isNarrow, setIsNarrow] = useState(false);
+  const railRef = useRef<HTMLOListElement>(null);
+  /** Playback position and where it stops, both 0-1 over the four steps. */
+  const play = useRef({ at: 0, until: 1 });
+  const [active, setActive] = useState(0);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 900px)");
-    const sync = () => setIsNarrow(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const pin = pinRef.current;
-    if (!section || !pin) return;
-
-    let cancelled = false;
-    let kill: (() => void) | undefined;
-
-    const applyOverlays = (p: number) => {
+  const show = useCallback(
+    (p: number) => {
+      if (progressRef) progressRef.current = p;
       const idx = Math.min(3, Math.floor(p * 4));
-      if (activeRef.current && steps[idx]) {
-        activeRef.current.textContent = `0${idx + 1} · ${steps[idx].label}`;
-      }
+      setActive(idx);
+      railRef.current?.style.setProperty(
+        "--step-progress",
+        String(Math.min(1, p * 4 - idx))
+      );
 
       if (urlRef.current) {
-        const t = Math.min(1, Math.max(0, p / 0.25));
+        const t = Math.min(1, p / 0.2);
         const n = Math.floor(t * DEMO_URL.length);
         urlRef.current.textContent =
           DEMO_URL.slice(0, n) + (t > 0 && t < 1 ? "▍" : "");
@@ -74,84 +69,76 @@ export function TableglotSequence({ title, steps }: TableglotSequenceProps) {
         const bubbles =
           chatRef.current.querySelectorAll<HTMLElement>("[data-bubble]");
         bubbles.forEach((el, i) => {
-          // All bubbles show by the middle of the step: phones stop there, and
-          // on desktop the rest of the step is time to read them.
-          const threshold = (0.5 * (i + 1)) / (bubbles.length + 0.5);
-          el.dataset.show = t >= threshold ? "1" : "0";
+          el.dataset.show = t >= (i + 1) / (bubbles.length + 0.5) ? "1" : "0";
         });
       }
+    },
+    [progressRef]
+  );
 
-      section.querySelectorAll<HTMLElement>("[data-sm-step]").forEach((el) => {
-        const i = Number(el.dataset.smStep);
-        el.dataset.active = i === idx ? "1" : "0";
-        el.dataset.done = i < idx ? "1" : "0";
-      });
-    };
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (!animated) {
+      show(1);
+      return;
+    }
+    show(play.current.at);
+    if (!canvasReady) return;
 
-    const setProgress = (p: number) => {
-      if (progressRef) progressRef.current = p;
-      applyOverlays(p);
-    };
-
-    (async () => {
-      await whenInteractive();
-      if (cancelled) return;
-      const gsap = (await import("gsap")).default;
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
-
-      if (reduced || isNarrow) {
-        setProgress(reduced ? 1 : 0);
-        const triggers = steps.map((_, i) =>
-          ScrollTrigger.create({
-            trigger: section.querySelector(`[data-sm-step="${i}"]`),
-            start: "top 75%",
-            end: "bottom 40%",
-            onEnter: () => {
-              setMobileStep(i);
-              setProgress((i + 0.5) / 4);
-            },
-            onEnterBack: () => {
-              setMobileStep(i);
-              setProgress((i + 0.5) / 4);
-            },
-          })
-        );
-        kill = () => triggers.forEach((t) => t.kill());
-        return;
+    let frame = 0;
+    let last = 0;
+    const tick = (now: number) => {
+      const s = play.current;
+      // A slow frame or a hidden tab must not skip a step.
+      const dt = Math.min(now - last, 100);
+      last = now;
+      if (s.at < s.until) {
+        s.at = Math.min(s.until, s.at + dt / (STEP_MS * 4));
+        show(s.at);
       }
+      frame = requestAnimationFrame(tick);
+    };
 
-      const st = ScrollTrigger.create({
-        trigger: section,
-        start: "top top",
-        end: "+=220%",
-        pin,
-        scrub: 0.5,
-        anticipatePin: 1,
-        onUpdate: (self) => setProgress(self.progress),
-      });
-
-      setProgress(0);
-      ScrollTrigger.refresh();
-      kill = () => st.kill();
-    })();
+    // Runs only while most of the picture is on screen.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        cancelAnimationFrame(frame);
+        if (!entry?.isIntersecting) return;
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(stage);
 
     return () => {
-      cancelled = true;
-      kill?.();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
-  }, [progressRef, reduced, isNarrow, steps]);
+  }, [animated, canvasReady, show]);
+
+  const playStep = (i: number) => {
+    // Stops just before the next step starts.
+    play.current = { at: i / 4, until: i === 3 ? 1 : (i + 1) / 4 - 0.001 };
+    show(play.current.at);
+    stageRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
 
   return (
-    <div className="sm-sequence" ref={sectionRef}>
-      <div className="sm-sequence__pin" ref={pinRef}>
-        <div className="sm-stage">
+    <div className="sm-sequence">
+      <div className="sm-sequence__head">
+        <h3 className="sm-rail__title">{title}</h3>
+        {animated ? <p className="sm-rail__hint">{hint}</p> : null}
+      </div>
+
+      <div className="sm-sequence__body">
+        <div className="sm-stage" ref={stageRef}>
           <ViewSlot id="tableglot" className="sm-view" />
           <div className="sm-overlay" aria-hidden="true">
             <p className="sm-url mono" ref={urlRef} data-visible="0" />
-            <p className="sm-active-step mono" ref={activeRef}>
-              01 · {steps[0]?.label}
+            <p className="sm-active-step mono">
+              0{active + 1} · {steps[active]?.label}
             </p>
             <div className="sm-chat" ref={chatRef} data-visible="0">
               {CHAT.map((c, i) => (
@@ -178,27 +165,37 @@ export function TableglotSequence({ title, steps }: TableglotSequenceProps) {
           </div>
         </div>
 
-        <div className="sm-rail">
-          <h3 className="sm-rail__title">{title}</h3>
-          <ol className="sm-rail__steps">
-            {steps.map((s, i) => (
-              <li
-                key={s.label}
-                data-sm-step={i}
-                data-active={mobileStep === i ? "1" : "0"}
-                className="sm-rail__step"
-              >
+        <ol className="sm-rail__steps" ref={railRef}>
+          {steps.map((s, i) => {
+            const content = (
+              <>
                 <span className="step-num" aria-hidden="true">
                   {i + 1}
                 </span>
-                <div>
+                <span>
                   <strong>{s.label}</strong>
-                  <p>{s.desc}</p>
-                </div>
+                  <span className="sm-rail__desc">{s.desc}</span>
+                </span>
+              </>
+            );
+            return (
+              <li key={s.label}>
+                {animated ? (
+                  <button
+                    type="button"
+                    className="sm-rail__step"
+                    aria-current={active === i ? "step" : undefined}
+                    onClick={() => playStep(i)}
+                  >
+                    {content}
+                  </button>
+                ) : (
+                  <div className="sm-rail__step">{content}</div>
+                )}
               </li>
-            ))}
-          </ol>
-        </div>
+            );
+          })}
+        </ol>
       </div>
     </div>
   );

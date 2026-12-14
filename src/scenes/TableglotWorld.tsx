@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useWebGL } from "@/webgl/WebGLContext";
 
@@ -11,28 +11,33 @@ type Frag = {
 
 const REST_POSE = { y: -0.05, scale: 1 };
 const CHAT_POSE = { y: 0.47, scale: 0.56 };
+/** Phones: the stage is lower, but the chat keeps its height. */
+const CHAT_POSE_SMALL = { y: 0.58, scale: 0.42 };
+const UNCHECKED = "#8A96A8";
+const CHECKED = "#4FD1B0";
 
 /**
  * Tableglot storefront card. Progress-driven beats:
- * 0-0.25 idle/url, 0.25-0.5 scan+scatter, 0.5-0.75 KB grid, 0.75-1 chat pose.
+ * 0-0.25 idle/url, 0.25-0.5 scan the page and build the draft grid,
+ * 0.5-0.75 check the items one by one (they turn green), 0.75-1 chat pose.
+ * Each beat ends on a picture that makes sense alone: a step can stop there.
  *
- * Chat pose: the shared canvas paints above the pinned section (a pinned block
- * is position: fixed, so the overlay's z-index only counts inside it). The
- * storefront moves up and shrinks to leave the lower half free for the chat.
+ * Chat pose: the storefront moves up and shrinks to leave the lower half of the
+ * stage free for the chat.
  */
 export function TableglotWorld() {
   const { tableglotProgress } = useWebGL();
+  const smallStage = useThree((s) => s.size.height < 400);
   const root = useRef<THREE.Group>(null);
   const scan = useRef<THREE.Mesh>(null);
   const frags = useRef<Frag[]>([]);
   const grid = useRef<THREE.Group>(null);
 
   const fragmentMeshes = useMemo(() => {
-    const items: { key: number; color: string; size: [number, number] }[] = [];
+    const items: { key: number; size: [number, number] }[] = [];
     for (let i = 0; i < 12; i++) {
       items.push({
         key: i,
-        color: i % 3 === 0 ? "#4FD1B0" : "#8A96A8",
         size: [0.18 + (i % 3) * 0.05, 0.1 + (i % 2) * 0.04],
       });
     }
@@ -54,8 +59,8 @@ export function TableglotWorld() {
         delta
       );
 
-      // Runs on time, not on scroll, so it never stops halfway over the chat.
-      const pose = p >= 0.75 ? CHAT_POSE : REST_POSE;
+      const chatPose = smallStage ? CHAT_POSE_SMALL : CHAT_POSE;
+      const pose = p >= 0.75 ? chatPose : REST_POSE;
       root.current.position.y = THREE.MathUtils.damp(
         root.current.position.y,
         pose.y,
@@ -68,16 +73,17 @@ export function TableglotWorld() {
     }
 
     // Beat ranges
-    const scanT = THREE.MathUtils.clamp((p - 0.22) / 0.28, 0, 1);
-    const scatterT = THREE.MathUtils.clamp((p - 0.28) / 0.22, 0, 1);
-    const gridT = THREE.MathUtils.clamp((p - 0.5) / 0.25, 0, 1);
+    const scanT = THREE.MathUtils.clamp((p - 0.25) / 0.12, 0, 1);
+    const scatterT = THREE.MathUtils.clamp((p - 0.27) / 0.1, 0, 1);
+    const gridT = THREE.MathUtils.clamp((p - 0.38) / 0.08, 0, 1);
+    const checkT = THREE.MathUtils.clamp((p - 0.53) / 0.17, 0, 1);
     const chatT = THREE.MathUtils.clamp((p - 0.75) / 0.25, 0, 1);
 
     if (scan.current) {
       scan.current.position.y = THREE.MathUtils.lerp(0.55, -0.55, scanT);
       const mat = scan.current.material as THREE.MeshBasicMaterial;
       mat.opacity = scatterT > 0.95 ? 0 : scanT * 0.7;
-      scan.current.visible = p > 0.2 && p < 0.55;
+      scan.current.visible = p > 0.25 && p < 0.39;
     }
 
     frags.current.forEach((f, i) => {
@@ -103,6 +109,7 @@ export function TableglotWorld() {
       f.mesh.visible = p > 0.25;
       const mat = f.mesh.material as THREE.MeshBasicMaterial;
       mat.opacity = THREE.MathUtils.lerp(0.15, 0.9, Math.max(scatterT, gridT));
+      mat.color.set(checkT * 12 >= i + 1 ? CHECKED : UNCHECKED);
     });
 
     if (grid.current) {
@@ -182,7 +189,7 @@ export function TableglotWorld() {
           >
             <planeGeometry args={f.size} />
             <meshBasicMaterial
-              color={f.color}
+              color={UNCHECKED}
               transparent
               opacity={0.2}
               side={THREE.DoubleSide}

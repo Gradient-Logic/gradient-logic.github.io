@@ -86,7 +86,7 @@ export function useSmoothScroll(reducedMotion: boolean): SmoothScrollApi {
 
       // Loading ScrollTrigger cancels a native scroll that is still running
       // (the first click on a menu link), so finish it here. The second call
-      // corrects the position if a pinned section was added above the target.
+      // corrects the position if the page above the target changed height.
       const target = linkedSection();
       if (target) {
         lenis.scrollTo(target, {

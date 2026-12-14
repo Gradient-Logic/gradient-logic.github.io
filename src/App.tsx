@@ -315,6 +315,7 @@ export default function App() {
 
           <TableglotSequence
             title={t.tableglot.howTitle}
+            hint={t.tableglot.howHint}
             steps={t.tableglot.steps}
           />
         </section>
