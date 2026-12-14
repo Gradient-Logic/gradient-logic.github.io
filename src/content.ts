@@ -155,6 +155,8 @@ export const copy = {
       pricing: "Δείτε τις τιμές",
       howTitle: "Πώς λειτουργεί",
       howHint: "Επιλέξτε ένα βήμα για να το δείτε.",
+      draftLabel: "Προσχέδιο",
+      publishedLabel: "Δημοσιεύτηκε",
       steps: [
         {
           label: "Στέλνετε το μενού",
@@ -172,7 +174,26 @@ export const copy = {
           label: "Οι πελάτες ρωτούν",
           desc: "Σκανάρουν τον κωδικό QR στο τραπέζι και ρωτούν στη γλώσσα τους.",
         },
+        {
+          label: "Βλέπετε τι θέλουν οι πελάτες",
+          desc: "Τα πιο συχνά θέματα, τις ώρες με τις περισσότερες ερωτήσεις και ό,τι λείπει από το μενού σας. Έτσι ξέρετε τι να αλλάξετε.",
+        },
       ],
+      report: {
+        title: "Τι ρωτούν οι πελάτες",
+        example: "Παράδειγμα",
+        topics: [
+          { label: "Αλλεργιογόνα", percent: 38 },
+          { label: "Πιάτα", percent: 27 },
+          { label: "Ωράριο", percent: 21 },
+          { label: "Τιμές", percent: 14 },
+        ],
+        busyLabel: "Περισσότερες ερωτήσεις",
+        busyValue: "19:00 με 22:00",
+        missingLabel: "Λείπει από το μενού",
+        missingValue: "9 ερωτήσεις",
+        missingExample: "«Έχει γλουτένη η πίτα;»",
+      },
     },
     approach: {
       title: "Πώς δουλεύουμε",
@@ -436,6 +457,8 @@ export const copy = {
       pricing: "See prices",
       howTitle: "How it works",
       howHint: "Choose a step to see it.",
+      draftLabel: "Draft",
+      publishedLabel: "Published",
       steps: [
         {
           label: "Send your menu",
@@ -453,7 +476,26 @@ export const copy = {
           label: "Guests ask",
           desc: "They scan the QR code on the table and ask in their own language.",
         },
+        {
+          label: "See what guests want",
+          desc: "The most common topics, the hours with the most questions and what is missing from your menu. So you know what to change.",
+        },
       ],
+      report: {
+        title: "What guests ask",
+        example: "Example",
+        topics: [
+          { label: "Allergens", percent: 38 },
+          { label: "Dishes", percent: 27 },
+          { label: "Opening hours", percent: 21 },
+          { label: "Prices", percent: 14 },
+        ],
+        busyLabel: "Most questions",
+        busyValue: "19:00 to 22:00",
+        missingLabel: "Missing from your menu",
+        missingValue: "9 questions",
+        missingExample: "“Is the pie gluten-free?”",
+      },
     },
     approach: {
       title: "How we work",

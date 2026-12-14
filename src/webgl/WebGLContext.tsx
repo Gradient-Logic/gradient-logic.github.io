@@ -29,7 +29,7 @@ type WebGLContextValue = {
   hoveredGlyph: number | null;
   setHoveredGlyph: (i: number | null) => void;
   eventSource: RefObject<HTMLElement | null>;
-  /** Shared 0-1 Tableglot sequence progress (mutated, no React state). */
+  /** Tableglot picture, in steps: 2.5 is the middle of step 3 (mutated, no React state). */
   tableglotProgress: RefObject<number>;
 };
 

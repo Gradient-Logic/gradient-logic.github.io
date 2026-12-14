@@ -422,9 +422,36 @@ p {
   pointer-events: auto;
 }
 
+/* The shared 3D canvas (z-index 2) draws the grid. The text sits above it, and
+   this shade makes the grid fainter behind the text. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 20%,
+    rgba(10, 14, 20, 0.86) 50%
+  );
+}
+
+@media (min-width: 860px) {
+  .hero::before {
+    /* Right edge of the text column: page margin plus .hero__copy width. */
+    --text-end: calc(max(1rem, (100% - var(--content)) / 2) + 36rem);
+    background: linear-gradient(
+      90deg,
+      rgba(10, 14, 20, 0.9) var(--text-end),
+      transparent calc(var(--text-end) + 26rem)
+    );
+  }
+}
+
 .hero__inner {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   width: min(100% - 2rem, var(--content));
   margin-inline: auto;
 }
@@ -879,6 +906,24 @@ p {
   opacity: 1;
 }
 
+.sm-status {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  background: rgba(10, 14, 20, 0.9);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sm-status[data-status="published"] {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: #06241d;
+}
+
 .sm-active-step {
   position: absolute;
   bottom: 1rem;
@@ -902,6 +947,115 @@ p {
 
 .sm-chat[data-visible="1"] {
   opacity: 1;
+}
+
+/* Step 5: an example of the owner's report. */
+.sm-report {
+  position: absolute;
+  inset: 1rem 1rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sm-report[data-visible="1"] {
+  opacity: 1;
+}
+
+.sm-report__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sm-report__head strong {
+  font-size: 1rem;
+}
+
+.sm-report__head span {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+.sm-report__topics {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sm-report__topics li {
+  display: grid;
+  grid-template-columns: 6.75rem 1fr 2.25rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sm-report__bar {
+  display: block;
+  height: 0.6rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s ease-out;
+}
+
+.sm-report[data-visible="1"] .sm-report__bar {
+  transform: none;
+}
+
+.sm-report__value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-report__note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 0.75rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  background: rgba(17, 23, 34, 0.92);
+}
+
+.sm-report__note span {
+  color: var(--text-dim);
+}
+
+.sm-report__note em {
+  flex-basis: 100%;
+  font-style: normal;
+}
+
+.sm-report__note--missing {
+  border-left: 3px solid var(--signal);
+}
+
+@media (min-width: 640px) {
+  .sm-report {
+    gap: 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .sm-report__topics {
+    gap: 0.85rem;
+  }
+
+  .sm-report__topics li {
+    grid-template-columns: 7.5rem 1fr 2.5rem;
+  }
+
+  .sm-report__bar {
+    height: 0.75rem;
+  }
 }
 
 .sm-chat__pair {
@@ -1025,6 +1179,8 @@ button.sm-rail__step:hover {
 @media (prefers-reduced-motion: reduce) {
   .sm-url,
   .sm-chat,
+  .sm-report,
+  .sm-report__bar,
   .sm-bubble,
   .sm-rail__step {
     transition: none;
