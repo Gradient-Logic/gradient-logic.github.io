@@ -37,13 +37,13 @@ export function buildStaticShell(): string {
     })
     .join("");
 
-  const features = t.storemate.features
+  const features = t.tableglot.features
     .map(
       (f) =>
         `<article><h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p></article>`
     )
     .join("");
-  const steps = t.storemate.steps
+  const steps = t.tableglot.steps
     .map(
       (s) =>
         `<li><strong>${esc(s.label)}</strong>: ${esc(s.desc)}</li>`
@@ -76,7 +76,7 @@ export function buildStaticShell(): string {
   <nav aria-label="Primary">
     <a href="#services">${esc(t.nav.services)}</a>
     <a href="#work">${esc(t.nav.work)}</a>
-    <a href="#storemate">${esc(t.nav.storemate)}</a>
+    <a href="#tableglot">${esc(t.nav.tableglot)}</a>
     <a href="#about">${esc(t.nav.about)}</a>
     <a href="#contact">${esc(t.nav.contact)}</a>
   </nav>
@@ -89,7 +89,7 @@ export function buildStaticShell(): string {
     <p>${esc(t.hero.sub)}</p>
     <p>
       <a href="#contact">${esc(t.hero.ctaPrimary)}</a>
-      <a href="#storemate">${esc(t.hero.ctaSecondary)}</a>
+      <a href="#tableglot">${esc(t.hero.ctaSecondary)}</a>
     </p>
     <p>${esc(t.hero.location)}</p>
   </section>
@@ -115,20 +115,25 @@ export function buildStaticShell(): string {
       <p>${esc(t.work.infraDesc)}</p>
     </article>
     <article>
-      <h3>${esc(t.work.storemateTitle)}</h3>
-      <p>${esc(t.work.storemateDesc)}</p>
-      <p><a href="#storemate">${esc(t.work.details)}</a></p>
+      <h3>${esc(t.work.tableglotTitle)}</h3>
+      <p>${esc(t.work.tableglotDesc)}</p>
+      <p><a href="#tableglot">${esc(t.work.details)}</a> <a href="${esc(SITE.tableglot)}">tableglot.com</a></p>
     </article>
     <h3>${esc(t.work.previousTitle)}</h3>
     <ul>${previousClean}</ul>
   </section>
-  <section id="storemate">
-    <h2>${esc(t.storemate.title)}</h2>
-    <p>${esc(t.storemate.sub)}</p>
+  <div id="storemate"></div>
+  <section id="tableglot">
+    <h2>${esc(t.tableglot.title)}</h2>
+    <p>${esc(t.tableglot.sub)}</p>
     ${features}
-    <h3>${esc(t.storemate.howTitle)}</h3>
+    <h3>${esc(t.tableglot.howTitle)}</h3>
     <ol>${steps}</ol>
-    <p><a href="${esc(SITE.calendly)}">${esc(t.storemate.cta)}</a></p>
+    <p>
+      <a href="${esc(SITE.tableglot)}">${esc(t.tableglot.cta)}</a>
+      <a href="#contact">${esc(t.tableglot.contactCta)}</a>
+      <a href="${esc(SITE.tableglotPricing)}">${esc(t.tableglot.pricing)}</a>
+    </p>
   </section>
   <section id="approach">
     <h2>${esc(t.approach.title)}</h2>

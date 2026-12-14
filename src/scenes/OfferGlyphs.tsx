@@ -151,8 +151,8 @@ export function ImplementationGlyph({ active }: { active: boolean }) {
   );
 }
 
-/** StoreMate: storefront outline scanned by a beam. */
-export function StoreMateGlyph({ active }: { active: boolean }) {
+/** Tableglot: storefront outline scanned by a beam. */
+export function TableglotGlyph({ active }: { active: boolean }) {
   const scan = useRef<THREE.Mesh>(null);
 
   useFrame(({ clock }) => {
@@ -202,5 +202,5 @@ export function OfferGlyph({
 }) {
   if (index === 0) return <StrategyGlyph active={active} />;
   if (index === 1) return <ImplementationGlyph active={active} />;
-  return <StoreMateGlyph active={active} />;
+  return <TableglotGlyph active={active} />;
 }

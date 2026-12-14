@@ -15,7 +15,7 @@ export type ViewId =
   | "glyph-1"
   | "glyph-2"
   | "globe"
-  | "storemate"
+  | "tableglot"
   | "contact";
 
 type TrackMap = Partial<Record<ViewId, RefObject<HTMLElement | null>>>;
@@ -29,8 +29,8 @@ type WebGLContextValue = {
   hoveredGlyph: number | null;
   setHoveredGlyph: (i: number | null) => void;
   eventSource: RefObject<HTMLElement | null>;
-  /** Shared 0-1 StoreMate sequence progress (mutated, no React state). */
-  storemateProgress: RefObject<number>;
+  /** Shared 0-1 Tableglot sequence progress (mutated, no React state). */
+  tableglotProgress: RefObject<number>;
 };
 
 const WebGLContext = createContext<WebGLContextValue | null>(null);
@@ -54,7 +54,7 @@ type ProviderProps = {
 export function WebGLProvider({ enabled, children }: ProviderProps) {
   const eventSource = useRef<HTMLElement | null>(null);
   const tracksRef = useRef<TrackMap>({});
-  const storemateProgress = useRef(0);
+  const tableglotProgress = useRef(0);
   const [, bump] = useState(0);
   const [ready, setReady] = useState(false);
   const [hoveredGlyph, setHoveredGlyph] = useState<number | null>(null);
@@ -77,7 +77,7 @@ export function WebGLProvider({ enabled, children }: ProviderProps) {
       hoveredGlyph,
       setHoveredGlyph,
       eventSource,
-      storemateProgress,
+      tableglotProgress,
     }),
     [enabled, ready, registerTrack, hoveredGlyph]
   );

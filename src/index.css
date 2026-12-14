@@ -774,12 +774,18 @@ p {
   color: var(--signal);
 }
 
-/* ── StoreMate ── */
-.section--storemate {
+/* ── Tableglot ── */
+.section--tableglot {
   padding-bottom: 0;
 }
 
-.storemate-intro {
+/* Greek is never shown in all caps. */
+html[lang="el"] .section--tableglot .eyebrow,
+html[lang="el"] .sm-active-step {
+  text-transform: none;
+}
+
+.tableglot-intro {
   padding-bottom: var(--space-7);
 }
 

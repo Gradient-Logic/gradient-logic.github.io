@@ -8,6 +8,8 @@ export const SITE = {
   calendly: "https://calendly.com/hello-gradient-logic/30min",
   linkedin: "https://www.linkedin.com/in/pavlospolydoras/",
   github: "https://github.com/gradient-logic",
+  tableglot: "https://tableglot.com/",
+  tableglotPricing: "https://tableglot.com/pricing",
   gaId: "G-MQTH1GW250",
 } as const;
 
@@ -16,7 +18,7 @@ export const copy = {
     nav: {
       services: "Υπηρεσίες",
       work: "Έργα",
-      storemate: "StoreMate AI",
+      tableglot: "Tableglot",
       about: "Σχετικά",
       contact: "Επικοινωνία",
       cta: "Ας μιλήσουμε",
@@ -27,7 +29,7 @@ export const copy = {
         "Σχεδιάζουμε και χτίζουμε συστήματα AI που πραγματικά φτάνουν σε παραγωγή.",
       sub: "Από στρατηγική AI σε οργανισμούς μέχρι έτοιμα προϊόντα. Από την ιδέα στο live σύστημα σε εβδομάδες, όχι σε τρίμηνα.",
       ctaPrimary: "Περιγράψτε το έργο",
-      ctaSecondary: "Δείτε το StoreMate AI",
+      ctaSecondary: "Δείτε το Tableglot",
       location:
         "Με έδρα την Αθήνα · Οδηγούμε τον μετασχηματισμό AI σε παγκόσμια βιομηχανική εταιρεία",
     },
@@ -39,12 +41,12 @@ export const copy = {
         "Agents, RAG και copilots μέχρι την παραγωγή, με αξιολογήσεις και παρακολούθηση",
         "Specs για hardware και υποδομή on-prem για τοπικά LLMs",
         "Ασφάλεια από την πρώτη μέρα: GDPR, guardrails, διακυβέρνηση και έλεγχος πρόσβασης",
-        "StoreMate AI: έτοιμος βοηθός για φυσικά καταστήματα",
+        "Tableglot: σελίδα μενού και βοηθός AI για καφέ, μπαρ και εστιατόρια",
       ],
     },
     services: {
       title: "Τι κάνουμε",
-      sub: "Δύο τρόποι συνεργασίας: συμβουλευτική για οργανισμούς και έτοιμο προϊόν για φυσικά καταστήματα.",
+      sub: "Δύο τρόποι συνεργασίας: συμβουλευτική για οργανισμούς και έτοιμο προϊόν για καφέ, μπαρ και εστιατόρια.",
       items: [
         {
           title: "AI Strategy & Architecture",
@@ -69,13 +71,13 @@ export const copy = {
           ],
         },
         {
-          title: "StoreMate AI",
-          desc: "Έτοιμος βοηθός AI για φυσικά καταστήματα. Σαρώνει το site, χτίζει βάση γνώσης και ανεβάζει chatbot για τους πελάτες.",
+          title: "Tableglot",
+          desc: "Σελίδα μενού και βοηθός AI για καφέ, μπαρ και εστιατόρια. Οι πελάτες σκανάρουν τον κωδικό QR, ανοίγουν το μενού και ρωτούν στη γλώσσα τους.",
           bullets: [
-            "Αυτόματο web crawling",
-            "Εξαγωγή μενού και τιμών",
-            "Πολύγλωσσο chat",
-            "Εγκατάσταση χωρίς τεχνική ομάδα",
+            "Σελίδα μενού με κωδικό QR",
+            "Απαντήσεις στη γλώσσα του πελάτη",
+            "Ερωτήσεις γραπτά ή με φωνή",
+            "Δωρεάν προσχέδιο πριν τη δημοσίευση",
           ],
         },
       ],
@@ -96,9 +98,9 @@ export const copy = {
       deliverables: "Παραδοτέα",
       deliverablesValue:
         "Εταιρική στρατηγική AI, αρχιτεκτονική αναφοράς, πιλοτικές υλοποιήσεις, πλατφόρμες γνώσης, πρόγραμμα εκπαίδευσης ομάδων",
-      storemateTitle: "StoreMate AI",
-      storemateDesc:
-        "Το προϊόν μας: βοηθός AI για εστιατόρια, καφέ και λιανική. Αυτόματο crawling, βάση γνώσης και πολύγλωσσο chat για πελάτες.",
+      tableglotTitle: "Tableglot",
+      tableglotDesc:
+        "Το προϊόν μας: σελίδα μενού και βοηθός AI για καφέ, μπαρ και εστιατόρια. Οι πελάτες ρωτούν για πιάτα, αλλεργιογόνα και ωράριο στη γλώσσα τους.",
       details: "Λεπτομέρειες",
       infraTag: "Σε εξέλιξη",
       infraTitle: "On-prem hosting για τοπικά LLMs",
@@ -130,42 +132,44 @@ export const copy = {
         },
       ],
     },
-    storemate: {
+    tableglot: {
       badge: "Προϊόν",
-      title: "StoreMate AI",
-      sub: "Βοηθός AI για πελάτες σε εστιατόρια, καφέ και λιανική. Βάζετε ένα URL. Σε λίγα λεπτά έχετε εκπαιδευμένο chatbot.",
+      title: "Tableglot",
+      sub: "Το μενού σας, στη γλώσσα κάθε πελάτη. Σελίδα μενού και βοηθός AI για καφέ, μπαρ και εστιατόρια.",
       features: [
         {
-          title: "Αυτόματο crawling",
-          desc: "Σαρώνει το site του καταστήματος, βρίσκει PDF μενού και εξάγει κάθε προϊόν με την τιμή του.",
+          title: "Σελίδα μενού",
+          desc: "Οι πελάτες σκανάρουν τον κωδικό QR και βλέπουν το μενού με τιμές, ωράριο και οδηγίες πρόσβασης.",
         },
         {
-          title: "Βάση γνώσης",
-          desc: "Όλα σε δομημένη βάση: μενού, ωράριο, τοποθεσία, κριτικές, συχνές ερωτήσεις.",
+          title: "Απαντήσεις στη γλώσσα τους",
+          desc: "Ρωτούν για πιάτα, αλλεργιογόνα και ωράριο, γραπτά ή με φωνή. Ο βοηθός απαντά στην ίδια γλώσσα.",
         },
         {
-          title: "Πολύγλωσσο chat",
-          desc: "Οι πελάτες ρωτούν σε όποια γλώσσα θέλουν. Απαντήσεις μόνο από τη βάση γνώσης, χωρίς παραισθήσεις.",
+          title: "Προσοχή στα αλλεργιογόνα",
+          desc: "Ο βοηθός απαντά μόνο από το μενού. Όταν δεν είναι σίγουρος, το λέει και παραπέμπει στο προσωπικό.",
         },
       ],
-      cta: "Ζητήστε επίδειξη",
+      cta: "Επισκεφθείτε το Tableglot",
+      contactCta: "Επικοινωνήστε μαζί μας",
+      pricing: "Δείτε τις τιμές",
       howTitle: "Πώς λειτουργεί",
       steps: [
         {
-          label: "Βάζετε URL",
-          desc: "Οποιοδήποτε site καταστήματος. Προαιρετικά και σύνδεσμοι PDF.",
+          label: "Στέλνετε το μενού",
+          desc: "Την ιστοσελίδα σας ή φωτογραφίες του έντυπου μενού.",
         },
         {
-          label: "Crawl & Extract",
-          desc: "Το AI βρίσκει σελίδες, PDF και μενού. Εξάγει προϊόντα, τιμές και λεπτομέρειες.",
+          label: "Ετοιμάζουμε προσχέδιο",
+          desc: "Το Tableglot διαβάζει το μενού και φτιάχνει τη σελίδα και τον βοηθό. Το προσχέδιο είναι δωρεάν.",
         },
         {
-          label: "Review KB",
-          desc: "Βλέπετε τη δομημένη βάση. Διορθώνετε, συμπληρώνετε, ξαναχτίζετε το ευρετήριο.",
+          label: "Ελέγχετε και δημοσιεύετε",
+          desc: "Βλέπετε πρώτοι τη σελίδα. Διορθώνετε πιάτα, τιμές και ωράριο και μετά τη δημοσιεύετε.",
         },
         {
-          label: "Chat",
-          desc: "Οι πελάτες ρωτούν. Το AI απαντά από τη βάση γνώσης σε οποιαδήποτε γλώσσα.",
+          label: "Οι πελάτες ρωτούν",
+          desc: "Σκανάρουν τον κωδικό QR στο τραπέζι και ρωτούν στη γλώσσα τους.",
         },
       ],
     },
@@ -208,7 +212,7 @@ export const copy = {
             "Σύστημα σε παραγωγή με αξιολογήσεις, παρακολούθηση και ποιοτικά κριτήρια",
           focus: [
             "Από πιλοτικά σε παραγωγή: τεχνικό knowledge RAG, B2B sales assistant, πλατφόρμες γνώσης SaaS",
-            "Κύκλος προϊόντος όπως το StoreMate: crawl → βάση γνώσης → πολύγλωσσο chat δεμένο στη βάση",
+            "Το δικό μας προϊόν, το Tableglot: μενού → προσχέδιο → έλεγχος από τον ιδιοκτήτη → απαντήσεις στη γλώσσα του πελάτη",
             "Μετρημένα αποτελέσματα: ~60% ταχύτερη απόκριση, +18% conversion, αναζήτηση από λεπτά σε δευτερόλεπτα",
             "Αξιολογήσεις που τρέχουν στο CI και observability, όχι εφάπαξ demos",
           ],
@@ -270,7 +274,7 @@ export const copy = {
         "Στρατηγική AI για τον οργανισμό σας: από πού να ξεκινήσετε και τι να χτίσετε",
         "Agents, RAG, MCP ή copilots μέχρι την παραγωγή",
         "Specs για hardware και on-prem hosting τοπικών LLMs",
-        "Βοηθό AI για το κατάστημα, το showroom, το εστιατόριο ή το καφέ σας",
+        "Βοηθό AI για το κατάστημα ή το showroom σας (για καφέ, μπαρ και εστιατόρια έχουμε το Tableglot)",
         "Τεχνικό σύμβουλο που έχει παραδώσει πραγματικά συστήματα AI σε κλίμακα οργανισμού",
       ],
       start: "Ξεκινήστε συνομιλία",
@@ -295,7 +299,7 @@ export const copy = {
     nav: {
       services: "Services",
       work: "Work",
-      storemate: "StoreMate AI",
+      tableglot: "Tableglot",
       about: "About",
       contact: "Contact",
       cta: "Let's talk",
@@ -305,7 +309,7 @@ export const copy = {
       headline: "We design and build AI systems that actually ship.",
       sub: "From enterprise AI strategy to production-ready products. Idea to deployed AI in weeks, not quarters.",
       ctaPrimary: "Describe your project",
-      ctaSecondary: "See StoreMate AI",
+      ctaSecondary: "See Tableglot",
       location:
         "Based in Athens · Leading AI transformation for a global engineering enterprise",
     },
@@ -317,12 +321,12 @@ export const copy = {
         "Agents, RAG and copilots to production with evals and monitoring",
         "Hardware and infra specs for hosting local LLMs on-prem",
         "Security-first: GDPR, guardrails, governance and access control",
-        "StoreMate AI: a turnkey assistant for physical stores",
+        "Tableglot: a menu page and an AI assistant for cafés, bars and restaurants",
       ],
     },
     services: {
       title: "What we do",
-      sub: "Two modes: hands-on consulting for enterprises and a turnkey product for brick-and-mortar stores.",
+      sub: "Two modes: hands-on consulting for enterprises and a ready product for cafés, bars and restaurants.",
       items: [
         {
           title: "AI Strategy & Architecture",
@@ -347,13 +351,13 @@ export const copy = {
           ],
         },
         {
-          title: "StoreMate AI",
-          desc: "Turnkey AI assistant for physical stores. Crawl any website, build a knowledge base, deploy a customer-facing chatbot.",
+          title: "Tableglot",
+          desc: "A menu page and an AI assistant for cafés, bars and restaurants. Guests scan a QR code, open the menu and ask in their own language.",
           bullets: [
-            "Automated web crawling",
-            "Menu & price extraction",
-            "Multilingual chat",
-            "Self-service setup",
+            "Menu page with a QR code",
+            "Answers in the guest's language",
+            "Questions by text or voice",
+            "Free draft before you publish",
           ],
         },
       ],
@@ -374,9 +378,9 @@ export const copy = {
       deliverables: "Deliverables",
       deliverablesValue:
         "Corporate AI strategy, reference architecture, pilot implementations, knowledge platforms, team enablement program",
-      storemateTitle: "StoreMate AI",
-      storemateDesc:
-        "Our product: AI assistant for restaurants, cafes and retail. Automated crawling, knowledge base and multilingual customer chat.",
+      tableglotTitle: "Tableglot",
+      tableglotDesc:
+        "Our product: a menu page and an AI assistant for cafés, bars and restaurants. Guests ask about dishes, allergens and opening hours in their own language.",
       details: "Details",
       infraTag: "In progress",
       infraTitle: "On-prem hosting for local LLMs",
@@ -408,42 +412,44 @@ export const copy = {
         },
       ],
     },
-    storemate: {
+    tableglot: {
       badge: "Product",
-      title: "StoreMate AI",
-      sub: "An AI customer assistant for restaurants, cafes and retail. Paste a URL, get a trained chatbot in minutes.",
+      title: "Tableglot",
+      sub: "Your menu, in every guest's language. A menu page and an AI assistant for cafés, bars and restaurants.",
       features: [
         {
-          title: "Automated Crawling",
-          desc: "Scans the store's website, finds PDF menus, extracts every item with prices.",
+          title: "Menu page",
+          desc: "Guests scan a QR code and see the menu with prices, opening hours and directions.",
         },
         {
-          title: "Knowledge Base Generation",
-          desc: "Structures everything into a clean KB: menu, hours, location, reviews, FAQs.",
+          title: "Answers in their language",
+          desc: "Guests ask about dishes, allergens and opening hours, by text or voice. The assistant answers in the same language.",
         },
         {
-          title: "Multilingual Chat",
-          desc: "Customers chat in any language. Answers from the KB only, with no hallucinations.",
+          title: "Careful with allergens",
+          desc: "The assistant answers only from the menu. When it is not sure, it says so and sends the guest to the staff.",
         },
       ],
-      cta: "Request a demo",
+      cta: "Visit Tableglot",
+      contactCta: "Contact us",
+      pricing: "See prices",
       howTitle: "How it works",
       steps: [
         {
-          label: "Paste URL",
-          desc: "Enter any store website. Add extra PDF links if needed.",
+          label: "Send your menu",
+          desc: "Your website or photos of the printed menu.",
         },
         {
-          label: "Crawl & Extract",
-          desc: "AI discovers pages, PDFs, menus. Extracts every item, price and detail.",
+          label: "Get a draft",
+          desc: "Tableglot reads the menu and builds the page and the assistant. The draft is free.",
         },
         {
-          label: "Review KB",
-          desc: "See the structured knowledge base. Edit, add missing info, re-index.",
+          label: "Check and publish",
+          desc: "You see the page first. Fix dishes, prices and hours, then publish it.",
         },
         {
-          label: "Chat",
-          desc: "Customers ask questions. The AI answers from the KB in any language.",
+          label: "Guests ask",
+          desc: "They scan the QR code on the table and ask in their own language.",
         },
       ],
     },
@@ -483,7 +489,7 @@ export const copy = {
           output: "Production system with evals, monitoring and quality gates",
           focus: [
             "Pilots to production: technical knowledge RAG, B2B sales assistant, SaaS knowledge platforms",
-            "Product loop as in StoreMate: crawl → KB → multilingual chat grounded on the KB",
+            "Our own product, Tableglot: menu → draft → owner check → answers in the guest's language",
             "Observed lifts: ~60% faster response, +18% conversion, search from minutes to seconds",
             "CI-friendly evals and observability instead of one-off demos",
           ],
@@ -544,7 +550,7 @@ export const copy = {
         "AI strategy for your organization: where to start, what to build",
         "Agents, RAG, MCP, or copilots built and deployed to production",
         "Hardware specs and on-prem hosting for local LLMs",
-        "An AI assistant for your store, showroom, restaurant or cafe",
+        "An AI assistant for your store or showroom (for cafés, bars and restaurants we have Tableglot)",
         "A technical advisor who has shipped real AI systems at enterprise scale",
       ],
       start: "Start a conversation",

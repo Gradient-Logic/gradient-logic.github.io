@@ -10,11 +10,11 @@ type Frag = {
 };
 
 /**
- * StoreMate storefront card. Progress-driven beats:
+ * Tableglot storefront card. Progress-driven beats:
  * 0-0.25 idle/url, 0.25-0.5 scan+scatter, 0.5-0.75 KB grid, 0.75-1 chat pose.
  */
-export function StoreMateWorld() {
-  const { storemateProgress } = useWebGL();
+export function TableglotWorld() {
+  const { tableglotProgress } = useWebGL();
   const root = useRef<THREE.Group>(null);
   const scan = useRef<THREE.Mesh>(null);
   const frags = useRef<Frag[]>([]);
@@ -38,7 +38,7 @@ export function StoreMateWorld() {
   );
 
   useFrame((_, delta) => {
-    const p = storemateProgress.current;
+    const p = tableglotProgress.current;
     if (root.current) {
       root.current.rotation.y = THREE.MathUtils.damp(
         root.current.rotation.y,

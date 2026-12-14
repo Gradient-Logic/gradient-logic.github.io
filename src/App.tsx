@@ -5,7 +5,7 @@ import { HeroBackground } from "@/components/HeroBackground";
 import { InquiryForm } from "@/components/InquiryForm";
 import { MetricCountUp } from "@/components/MetricCountUp";
 import { MotionRoot } from "@/components/MotionRoot";
-import { StoreMateSequence } from "@/components/StoreMateSequence";
+import { TableglotSequence } from "@/components/TableglotSequence";
 import { SITE, type Locale } from "@/content";
 import { useLocale } from "@/hooks/useLocale";
 import { useWebMCP } from "@/hooks/useWebMCP";
@@ -24,7 +24,7 @@ export default function App() {
   const nav = [
     { href: "#services", label: t.nav.services },
     { href: "#work", label: t.nav.work },
-    { href: "#storemate", label: t.nav.storemate },
+    { href: "#tableglot", label: t.nav.tableglot },
     { href: "#about", label: t.nav.about },
     { href: "#contact", label: t.nav.contact },
   ];
@@ -111,7 +111,7 @@ export default function App() {
                 <a className="btn btn--primary btn--lg" href="#contact">
                   {t.hero.ctaPrimary} →
                 </a>
-                <a className="btn btn--ghost btn--lg" href="#storemate">
+                <a className="btn btn--ghost btn--lg" href="#tableglot">
                   {t.hero.ctaSecondary}
                 </a>
               </div>
@@ -205,12 +205,22 @@ export default function App() {
                   data-reveal-delay="0.06"
                 >
                   <div className="row" style={{ justifyContent: "space-between" }}>
-                    <h3>{t.work.storemateTitle}</h3>
-                    <a className="panel-link" href="#storemate">
-                      {t.work.details}
-                    </a>
+                    <h3>{t.work.tableglotTitle}</h3>
+                    <span className="row">
+                      <a className="panel-link" href="#tableglot">
+                        {t.work.details}
+                      </a>
+                      <a
+                        className="panel-link"
+                        href={SITE.tableglot}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        tableglot.com ↗
+                      </a>
+                    </span>
                   </div>
-                  <p>{t.work.storemateDesc}</p>
+                  <p>{t.work.tableglotDesc}</p>
                 </article>
 
                 <article
@@ -245,32 +255,34 @@ export default function App() {
           </div>
         </section>
 
+        {/* Keeps old #storemate links working. */}
+        <div id="storemate" />
         <section
-          id="storemate"
-          className="section section--storemate"
-          aria-labelledby="storemate-title"
+          id="tableglot"
+          className="section section--tableglot"
+          aria-labelledby="tableglot-title"
         >
-          <div className="shell storemate-intro" data-reveal>
-            <p className="eyebrow">/02 · product · {t.storemate.badge}</p>
+          <div className="shell tableglot-intro" data-reveal>
+            <p className="eyebrow">/02 · product · {t.tableglot.badge}</p>
             <h2
-              id="storemate-title"
+              id="tableglot-title"
               className="display"
               style={{
                 fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
                 marginTop: "0.75rem",
               }}
             >
-              {t.storemate.title}
+              {t.tableglot.title}
             </h2>
             <p
               className="muted"
               style={{ marginTop: "1rem", fontSize: "1.1rem", maxWidth: "36rem" }}
             >
-              {t.storemate.sub}
+              {t.tableglot.sub}
             </p>
 
             <div className="feature-list feature-list--row">
-              {t.storemate.features.map((f) => (
+              {t.tableglot.features.map((f) => (
                 <div key={f.title}>
                   <h3>{f.title}</h3>
                   <p>{f.desc}</p>
@@ -278,16 +290,32 @@ export default function App() {
               ))}
             </div>
 
-            <div style={{ marginTop: "2rem" }}>
-              <a className="btn btn--primary btn--lg" href="#contact">
-                {t.storemate.cta} →
+            <div className="row" style={{ marginTop: "2rem" }}>
+              <a
+                className="btn btn--primary btn--lg"
+                href={SITE.tableglot}
+                target="_blank"
+                rel="noopener"
+              >
+                {t.tableglot.cta} ↗
+              </a>
+              <a className="btn btn--ghost btn--lg" href="#contact">
+                {t.tableglot.contactCta}
+              </a>
+              <a
+                className="panel-link"
+                href={SITE.tableglotPricing}
+                target="_blank"
+                rel="noopener"
+              >
+                {t.tableglot.pricing} ↗
               </a>
             </div>
           </div>
 
-          <StoreMateSequence
-            title={t.storemate.howTitle}
-            steps={t.storemate.steps}
+          <TableglotSequence
+            title={t.tableglot.howTitle}
+            steps={t.tableglot.steps}
           />
         </section>
 

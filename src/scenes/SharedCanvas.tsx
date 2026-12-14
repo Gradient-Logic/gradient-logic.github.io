@@ -6,7 +6,7 @@ import { isMobileViewport } from "@/webgl/detectWebGL";
 import { HeroWorld } from "@/scenes/HeroWorld";
 import { OfferGlyph } from "@/scenes/OfferGlyphs";
 import { EngagementGlobe } from "@/scenes/EngagementGlobe";
-import { StoreMateWorld } from "@/scenes/StoreMateWorld";
+import { TableglotWorld } from "@/scenes/TableglotWorld";
 import { ContactWorld } from "@/scenes/ContactWorld";
 
 /**
@@ -29,7 +29,7 @@ export default function SharedCanvas() {
 
   const hero = tracks.hero;
   const globe = tracks.globe;
-  const storemate = tracks.storemate;
+  const tableglot = tracks.tableglot;
   const contact = tracks.contact;
 
   return (
@@ -80,10 +80,10 @@ export default function SharedCanvas() {
         </View>
       ) : null}
 
-      {storemate?.current ? (
-        <View track={storemate as RefObject<HTMLElement>}>
+      {tableglot?.current ? (
+        <View track={tableglot as RefObject<HTMLElement>}>
           <PerspectiveCamera makeDefault position={[0, 0.1, 2.8]} fov={38} />
-          <StoreMateWorld />
+          <TableglotWorld />
         </View>
       ) : null}
 

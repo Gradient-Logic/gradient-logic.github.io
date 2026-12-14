@@ -23,7 +23,7 @@ function buildTools(cb: WebMCPCallbacks): ModelContextTool[] {
     {
       name: "get_services",
       description:
-        "List Gradient Logic services and capabilities (strategy, implementation, StoreMate AI, on-prem LLM hosting).",
+        "List Gradient Logic services and capabilities (strategy, implementation, Tableglot, on-prem LLM hosting).",
       annotations: { readOnlyHint: true },
       inputSchema: { type: "object", properties: {} },
       execute: async () => {
@@ -38,6 +38,10 @@ function buildTools(cb: WebMCPCallbacks): ModelContextTool[] {
           })),
           bring: t.bring.items,
           pages: [
+            {
+              title: "Tableglot, our product for cafés, bars and restaurants",
+              url: SITE.tableglot,
+            },
             {
               title: "Wholesale sales assistant",
               url: "https://gradient-logic.com/b2b-sales-assistant/",

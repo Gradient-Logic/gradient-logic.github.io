@@ -17,16 +17,16 @@ const CHAT = [
 
 type Step = { label: string; desc: string };
 
-type StoreMateSequenceProps = {
+type TableglotSequenceProps = {
   title: string;
   steps: readonly Step[];
 };
 
 /**
- * StoreMate product moment: pinned scrubbed sequence (desktop),
+ * Tableglot product moment: pinned scrubbed sequence (desktop),
  * stepped fades on mobile / reduced-motion.
  */
-export function StoreMateSequence({ title, steps }: StoreMateSequenceProps) {
+export function TableglotSequence({ title, steps }: TableglotSequenceProps) {
   const reduced = usePrefersReducedMotion();
   const ctx = useWebGLOptional();
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -53,7 +53,7 @@ export function StoreMateSequence({ title, steps }: StoreMateSequenceProps) {
     let cancelled = false;
     let kill: (() => void) | undefined;
 
-    const progressRef = ctx?.storemateProgress;
+    const progressRef = ctx?.tableglotProgress;
 
     const applyOverlays = (p: number) => {
       const idx = Math.min(3, Math.floor(p * 4));
@@ -146,7 +146,7 @@ export function StoreMateSequence({ title, steps }: StoreMateSequenceProps) {
     <div className="sm-sequence" ref={sectionRef}>
       <div className="sm-sequence__pin" ref={pinRef}>
         <div className="sm-stage">
-          <ViewSlot id="storemate" className="sm-view" />
+          <ViewSlot id="tableglot" className="sm-view" />
           <div className="sm-overlay" aria-hidden="true">
             <p className="sm-url mono" ref={urlRef} data-visible="0" />
             <p className="sm-active-step mono" ref={activeRef}>
