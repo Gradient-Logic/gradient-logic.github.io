@@ -153,7 +153,15 @@ export default function App() {
             </div>
             <div className="offer-grid">
               {t.services.items.map((s, i) => (
-                <OfferCard key={s.title} index={i} title={s.title} desc={s.desc} bullets={s.bullets} />
+                <OfferCard
+                  key={s.title}
+                  index={i}
+                  title={s.title}
+                  desc={s.desc}
+                  bullets={s.bullets}
+                  linksLabel={"linksLabel" in s ? s.linksLabel : undefined}
+                  links={"links" in s ? s.links : undefined}
+                />
               ))}
             </div>
           </div>
@@ -489,11 +497,15 @@ function OfferCard({
   title,
   desc,
   bullets,
+  linksLabel,
+  links,
 }: {
   index: number;
   title: string;
   desc: string;
   bullets: readonly string[];
+  linksLabel?: string;
+  links?: readonly { label: string; href: string }[];
 }) {
   const ctx = useWebGLOptional();
   const glyphId = `glyph-${index}` as ViewId;
@@ -516,6 +528,16 @@ function OfferCard({
           <li key={b}>{b}</li>
         ))}
       </ul>
+      {links && links.length > 0 ? (
+        <p className="offer-card__links">
+          {linksLabel ? <span>{linksLabel}</span> : null}
+          {links.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label} →
+            </a>
+          ))}
+        </p>
+      ) : null}
     </article>
   );
 }

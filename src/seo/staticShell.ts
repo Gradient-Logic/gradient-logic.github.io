@@ -18,14 +18,21 @@ export function buildStaticShell(): string {
 
   const bring = t.bring.items.map((item) => `<li>${esc(item)}</li>`).join("");
   const services = t.services.items
-    .map(
-      (s) => `
+    .map((s) => {
+      const links =
+        "links" in s && s.links.length > 0
+          ? `<p>${esc(s.linksLabel)}: ${s.links
+              .map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`)
+              .join(", ")}</p>`
+          : "";
+      return `
       <article>
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.desc)}</p>
         <ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-      </article>`
-    )
+        ${links}
+      </article>`;
+    })
     .join("");
   const previousClean = t.work.previous
     .map((p) => {

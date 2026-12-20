@@ -69,6 +69,17 @@ export const copy = {
             "Αξιολογήσεις, guardrails και διακυβέρνηση",
             "CI/CD και observability",
           ],
+          linksLabel: "Παραδείγματα",
+          links: [
+            {
+              label: "Βοηθός πωλήσεων χονδρικής",
+              href: "/b2b-sales-assistant/",
+            },
+            {
+              label: "Βοηθός τεχνικής γνώσης",
+              href: "/technical-knowledge-assistant/",
+            },
+          ],
         },
         {
           title: "Tableglot",
@@ -385,6 +396,17 @@ export const copy = {
             "On-prem / local inference where it is required",
             "Evals, guardrails & governance",
             "CI/CD & observability",
+          ],
+          linksLabel: "Examples",
+          links: [
+            {
+              label: "Wholesale sales assistant",
+              href: "/b2b-sales-assistant/",
+            },
+            {
+              label: "Technical knowledge assistant",
+              href: "/technical-knowledge-assistant/",
+            },
           ],
         },
         {
