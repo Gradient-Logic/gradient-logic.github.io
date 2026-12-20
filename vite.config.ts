@@ -2,9 +2,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 import { seoPrerenderPlugin } from "./seoPrerenderPlugin";
+import { gaTagPlugin } from "./gaTagPlugin";
 
 export default defineConfig({
-  plugins: [react(), seoPrerenderPlugin()],
+  plugins: [react(), seoPrerenderPlugin(), gaTagPlugin()],
   base: "/",
   resolve: {
     alias: {

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { DEFAULT_GA_ID } from "@/analytics/gaId";
 
 declare global {
   interface Window {
@@ -8,7 +9,7 @@ declare global {
 }
 
 export function Analytics() {
-  const id = import.meta.env.VITE_GA_ID || "G-MQTH1GW250";
+  const id = import.meta.env.VITE_GA_ID || DEFAULT_GA_ID;
 
   useEffect(() => {
     if (!id || document.getElementById("ga-gtag")) return;
