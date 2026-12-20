@@ -259,29 +259,44 @@ export const copy = {
       p2: "Αυτή τη στιγμή έχουμε τον ρόλο του AI Strategy Lead σε παγκόσμια βιομηχανική εταιρεία: σχεδιάζουμε και υλοποιούμε την εταιρική προσέγγιση AI σε πολλές μονάδες και γεωγραφίες, με πλατφόρμες agents, MCP servers, συστήματα γνώσης και διακυβέρνηση. Παράλληλα σχεδιάζουμε specs για on-prem υποδομή τοπικών LLMs σε οργανισμό μεγάλης κλίμακας.",
       bullets: [
         "Βαθιά εμπειρία σε RAG, agentic workflows, MCP και αξιολογήσεις LLM",
-        "Συστήματα σε παραγωγή με Claude, GPT-5.6, Gemini και open-source μοντέλα",
+        "Agents σε παραγωγή σε stacks της Microsoft, της Google και της Anthropic, με Claude, GPT, Gemini και open-weight μοντέλα",
         "Specs για hardware και on-prem hosting τοπικών LLMs",
         "Αρχιτεκτονικές με προτεραιότητα στην ιδιωτικότητα, ευθυγραμμισμένες με GDPR",
-        "Full-stack: Next.js, Python, TypeScript, Postgres, vector databases",
+        "Coding agents σε πραγματικά έργα, σε legacy αλλά και σε νέο κώδικα",
       ],
       techTitle: "Τεχνολογίες",
       tech: [
         {
-          label: "LLMs",
+          label: "Models",
+          value: "Claude, GPT, Gemini · open-weight models on-prem",
+        },
+        {
+          label: "Agents",
           value:
-            "Claude, GPT-5.6, Gemini · open-source: GLM-5.2, Mistral, Llama, Phi",
+            "Microsoft Agent Framework, Google ADK, Claude Agent SDK, A2A",
         },
         {
-          label: "Frameworks",
-          value: "LangChain, LlamaIndex, MCP, custom agents",
+          label: "Coding agents",
+          value:
+            "Claude Code, GitHub Copilot (CLI and cloud agent), Codex, Cursor",
         },
         {
-          label: "Infra",
-          value: "Next.js, Python, Postgres, ChromaDB, Pinecone, Qdrant",
+          label: "MCP",
+          value: "MCP servers, gateways and private registries",
+        },
+        {
+          label: "Gateways",
+          value: "LiteLLM, Bifrost, TrueFoundry",
+        },
+        {
+          label: "Data",
+          value:
+            "Databricks, BigQuery, Postgres, Qdrant · agent memory: Graphiti, Mem0",
         },
         {
           label: "Platforms",
-          value: "Vercel, Cloudflare, AWS, GCP, on-prem GPU / local inference",
+          value:
+            "Microsoft Foundry, Copilot Studio, Vertex AI, AWS Bedrock, n8n, Open WebUI",
         },
       ],
     },
@@ -557,29 +572,44 @@ export const copy = {
       p2: "Currently serving as AI Strategy Lead for a global engineering enterprise, designing and implementing their corporate-wide AI approach across multiple business units and geographies, including agent platforms, MCP servers, knowledge systems and governance. In parallel, we are shaping hardware and infra specs for on-prem local LLM hosting at a large organization.",
       bullets: [
         "Deep experience with RAG, agentic workflows, MCP and LLM evaluations",
-        "Production systems with Claude, GPT-5.6, Gemini and open-source models",
+        "Production agents on Microsoft, Google and Anthropic stacks, with Claude, GPT, Gemini and open-weight models",
         "Hardware specs and on-prem hosting for local LLMs",
         "Privacy-first architectures aligned with GDPR best practices",
-        "Full-stack: Next.js, Python, TypeScript, Postgres, vector databases",
+        "Coding agents in real delivery, on legacy code as well as new code",
       ],
       techTitle: "Tech we work with",
       tech: [
         {
-          label: "LLMs",
+          label: "Models",
+          value: "Claude, GPT, Gemini · open-weight models on-prem",
+        },
+        {
+          label: "Agents",
           value:
-            "Claude, GPT-5.6, Gemini · open-source: GLM-5.2, Mistral, Llama, Phi",
+            "Microsoft Agent Framework, Google ADK, Claude Agent SDK, A2A",
         },
         {
-          label: "Frameworks",
-          value: "LangChain, LlamaIndex, MCP, custom agents",
+          label: "Coding agents",
+          value:
+            "Claude Code, GitHub Copilot (CLI and cloud agent), Codex, Cursor",
         },
         {
-          label: "Infra",
-          value: "Next.js, Python, Postgres, ChromaDB, Pinecone, Qdrant",
+          label: "MCP",
+          value: "MCP servers, gateways and private registries",
+        },
+        {
+          label: "Gateways",
+          value: "LiteLLM, Bifrost, TrueFoundry",
+        },
+        {
+          label: "Data",
+          value:
+            "Databricks, BigQuery, Postgres, Qdrant · agent memory: Graphiti, Mem0",
         },
         {
           label: "Platforms",
-          value: "Vercel, Cloudflare, AWS, GCP, on-prem GPU / local inference",
+          value:
+            "Microsoft Foundry, Copilot Studio, Vertex AI, AWS Bedrock, n8n, Open WebUI",
         },
       ],
     },
